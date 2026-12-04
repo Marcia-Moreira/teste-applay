@@ -24,4 +24,3 @@ Parabéns, você foi selecionado(a) para a próxima fase. Nesta etapa, precisamo
 ## Layout de exemplo com bootstrap
 ![alt text](https://github.com/lvdias98/teste-applay/blob/master/assets/lista.png)
 ![alt text](https://github.com/lvdias98/teste-applay/blob/master/assets/modal.png)
-

@@ -1,0 +1,28 @@
+# Rascunhos pessoais (não vão pro repo)
+_rascunho/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Node (se um dia precisar adicionar)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Logs e temporários
+*.log
+*.tmp
+.env
+.env.local
+
+# Build (não estou usando, mas previne)
+dist/
+build/
