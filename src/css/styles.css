@@ -1,20 +1,70 @@
-* {
-  padding: 0;
-  margin: 0;
+/*! [ABC] Apagar pois não funciona com CDN Bootstrap */
+:root {
+  /* Paleta da marca */
+  --cor-primaria: #1e3a8a;
+  --cor-secundaria: #0d6efd;
+  --cor-sucesso: #198754;
+  --cor-erro: #dc3545;
+  --cor-aviso: #ffc107;
+  --cor-neutro: #6c757d;
+  --cor-fundo: #f8f9fa;
+  --cor-texto: #212529;
 }
 
-.main {
-  /*! Teste básico */
-  color: #000;
-  background-color: #bab4b4;
-  padding: 20px;
-  border-radius: 5px;
+/* Botão primário (Novo Candidato, Salvar) - azul de confiança */
+.btn-primary {
+  --bs-btn-bg: #1e3a8a;
+  --bs-btn-border-color: #1e3a8a;
+  --bs-btn-hover-bg: #172e6b;
+  --bs-btn-hover-border-color: #172e6b;
+  --bs-btn-active-bg: #13244f;
+  --bs-btn-active-border-color: #13244f;
 }
 
-.main table {
-  margin-top: 32px;
+/* Botão secundário (Fechar) - cinza neutro */
+.btn-secondary {
+  --bs-btn-bg: #6c757d;
+  --bs-btn-border-color: #6c757d;
+  --bs-btn-hover-bg: #5a6268;
+  --bs-btn-hover-border-color: #5a6268;
+  --bs-btn-active-bg: #4e555b;
+  --bs-btn-active-border-color: #4e555b;
 }
 
+/* Botão de sucesso (Salvar, Confirmar) - verde de sucesso */
+.btn-success {
+  --bs-btn-bg: #198754;
+  --bs-btn-border-color: #198754;
+  --bs-btn-hover-bg: #157347;
+  --bs-btn-hover-border-color: #157347;
+  --bs-btn-active-bg: #136c42;
+  --bs-btn-active-border-color: #136c42;
+}
+
+/* Botão de erro (Excluir, Cancelar) - vermelho de erro */
+.btn-danger {
+  --bs-btn-bg: #dc3545;
+  --bs-btn-border-color: #dc3545;
+  --bs-btn-hover-bg: #bb2d3b;
+  --bs-btn-hover-border-color: #bb2d3b;
+  --bs-btn-active-bg: #a52834;
+  --bs-btn-active-border-color: #a52834;
+}
+
+/* Botão de aviso (Alerta, Atenção) - amarelo de aviso */
+.btn-warning {
+  --bs-btn-bg: #ffc107;
+  --bs-btn-border-color: #ffc107;
+  --bs-btn-hover-bg: #eaa900;
+  --bs-btn-hover-border-color: #eaa900;
+  --bs-btn-active-bg: #d39e00;
+  --bs-btn-active-border-color: #d39e00;
+}
+
+/* ! [ABC] apagar css conflitante com bootstrap: classe *, .main, .main table */
+/*! [ABC] Remove o reset global (* { padding: 0; margin: 0 }) porque o Bootstrap já faz normalize. Manter o reset quebra o padding/margin padrão dos componentes Bootstrap (card, table, form-control). Remove o background cinza de teste e o padding duplicado (agora vem do .card .p-3 no HTML). Mantém só o que é customização real: negrito no thead. */
 .main table thead {
   font-weight: bold;
 }
+
+/* ======================================= */
