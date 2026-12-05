@@ -1,8 +1,4 @@
-//ler do local storage aqui
-let candidatos = [
-  { id: "1", cpf: "42604610876", nome: "Lucas Vieira Dias", celular: "11957770782", email: "lvdias98@gmail.com", sexo: "Masculino", nascimento: "01/12/1998", skills: { html: true, css: true, js: true } },
-  { id: "2", cpf: "42604610876", nome: "Nelson Santana", celular: "11957770782", email: "lvdias98@gmail.com", sexo: "Masculino", nascimento: "01/12/1998", skills: { html: true, css: true, js: true } },
-];
+//! `candidatos` foi movido para storage.js.
 
 function abrirModal(candidato) {
   if (candidato) {
@@ -56,7 +52,7 @@ function salvar() {
   let skillJs = document.getElementById("skillJs").checked;
 
   // Fazer validações aqui
-
+  // TODO ativar validarFormulario() na branch feat/validacao-formulario
   // Fazer validações aqui
 
   let candidato = {
@@ -87,79 +83,13 @@ function salvar() {
     candidatos.push(candidato);
   }
 
-  //salvar a lista de canditatos atualizada no local storage
+  //* salvar a lista de canditatos atualizada no local storage
   
-
   fecharModal();
   listarCandidatos();
 }
 
-function listarCandidatos() {
-  let tabela = document.getElementById("table-body");
-  tabela.innerHTML = '';
-
-  for (let candidato of candidatos) {
-    let linha = document.createElement("tr");
-
-    let colunaCpf = document.createElement("td");
-    let colunaNome = document.createElement("td");
-    let colunaCelular = document.createElement("td");
-    let colunaEmail = document.createElement("td");
-    let colunaSexo = document.createElement("td");
-    let colunaNascimento = document.createElement("td");
-    let colunaSkills = document.createElement("td");
-    let colunaEditar = document.createElement("td");
-    let colunaRemover = document.createElement("td");
-
-    // Funcionalidades botão editar
-    let botaoEditar = document.createElement("button");
-    botaoEditar.innerHTML = 'Editar';
-    botaoEditar.onclick = function () {
-      console.log('editar');
-      abrirModal(candidato);
-    }
-
-    // Funcionalidades botão remover
-    let botaoRemover = document.createElement("button");
-    botaoRemover.innerHTML = 'Remover';
-    botaoRemover.onclick = function () {
-      alert('Erro ao remover!');
-    }
-
-    let arrSkills = [];
-    if(candidato.skills.html){
-      arrSkills.push('HTML');
-    }
-    if(candidato.skills.css){
-      arrSkills.push('CSS');
-    }
-    if(candidato.skills.js){
-      arrSkills.push('JS');
-    }
-
-    colunaCpf.appendChild(document.createTextNode(candidato.cpf));
-    colunaNome.appendChild(document.createTextNode(candidato.nome));
-    colunaCelular.appendChild(document.createTextNode(candidato.celular));
-    colunaEmail.appendChild(document.createTextNode(candidato.email));
-    colunaSexo.appendChild(document.createTextNode(candidato.sexo));
-    colunaNascimento.appendChild(document.createTextNode(candidato.nascimento));
-    colunaSkills.appendChild(document.createTextNode(arrSkills.join(', ')));
-    colunaEditar.appendChild(botaoEditar);
-    colunaRemover.appendChild(botaoRemover);
-
-    linha.appendChild(colunaCpf);
-    linha.appendChild(colunaNome);
-    linha.appendChild(colunaCelular);
-    linha.appendChild(colunaEmail);
-    linha.appendChild(colunaSexo);
-    linha.appendChild(colunaNascimento);
-    linha.appendChild(colunaSkills);
-    linha.appendChild(colunaEditar);
-    linha.appendChild(colunaRemover);
-
-    tabela.appendChild(linha);
-  }
-}
+//! `listarCandidatos` foi movida para ui.js (mexe no DOM). Chamada abaixo usa a versão global.
 
 listarCandidatos();
 
