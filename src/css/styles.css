@@ -11,6 +11,10 @@
   --cor-texto: #212529;
 }
 
+/* ======================================================== */
+/* CUSTOMIZAÇÃO/ESTILIZAÇÃO DOS BOTÕES BOOTSTRAP */
+/* ======================================================== */
+
 /* Botão primário (Novo Candidato, Salvar) - azul de confiança */
 .btn-primary {
   --bs-btn-bg: #1e3a8a;
@@ -61,10 +65,51 @@
   --bs-btn-active-border-color: #d39e00;
 }
 
+/* ======================================================== */
+/* CUSTOMIZAÇÃO/ESTILIZAÇÃO DO ?? */
+/* ======================================================== */
+
 /* ! [ABC] apagar css conflitante com bootstrap: classe *, .main, .main table */
 /*! [ABC] Remove o reset global (* { padding: 0; margin: 0 }) porque o Bootstrap já faz normalize. Manter o reset quebra o padding/margin padrão dos componentes Bootstrap (card, table, form-control). Remove o background cinza de teste e o padding duplicado (agora vem do .card .p-3 no HTML). Mantém só o que é customização real: negrito no thead. */
 .main table thead {
   font-weight: bold;
 }
 
-/* ======================================= */
+/* ======================================================== */
+/* CUSTOMIZAÇÃO/ESTILIZAÇÃO DO SWEETALERT2 */
+/* ======================================================== */
+
+/* Container do alerta */
+.meu-swal-popup {
+  border-radius: 12px;        /* borda arredondada */
+  font-family: inherit;       /* usa a fonte do seu site */
+}
+
+/* Título */
+.meu-swal-titulo {
+  font-size: 20px;
+  color: #1e3a8a;            /* azul da sua paleta */
+}
+
+/* Botão confirmar (vermelho de remoção) */
+.meu-swal-btn-confirmar {
+  background-color: #dc3545 !important;
+  border-radius: 6px !important;
+  padding: 10px 20px !important;
+}
+
+/* Botão cancelar (cinza) */
+.meu-swal-btn-cancelar {
+  background-color: #6c757d !important;
+  border-radius: 6px !important;
+}
+
+/* Ícone */
+.meu-swal-icone {
+  border-color: #dc3545 !important;  /* cor da borda do ícone */
+}
+/* ======================================================== */
+/* ======================================================== */
+/* ======================================================== */
+/* ======================================================== */
+/* ======================================================== */

@@ -36,3 +36,9 @@ function salvarCandidatos(lista) {
         console.error('Erro ao salvar localStorage:', e);
     }
 }
+
+//! [ABC] Para remover um candidato pelo id e peristir a lista atualizada sem esse id
+function removerCandidato(id) {
+    const lista = getCandidatos().filter(c => c.id != id);
+    salvarCandidatos(lista);
+}

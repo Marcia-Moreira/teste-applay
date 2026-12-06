@@ -47,7 +47,39 @@ function listarCandidatos() {
         // ! [ABC] Adiciona classes do Bootstrap para estilizar o botão de remover como vermelho (btn-danger) e o botão de editar como azul (btn-primary). Isso melhora a aparência visual dos botões na interface do usuário.
         botaoRemover.className = 'btn btn-danger';
         botaoRemover.onclick = function () {
-            alert('Erro ao remover!');
+            // alert('Erro ao remover!');
+            Swal.fire({
+                title: 'Remover candidato?',
+                text: `Tem certeza que deseja remover ${candidato.nome}?`,
+                icon: 'warning',
+                showCancelButton: true,
+                //! confirmButtonColor: '#3085d6',
+                //! cancelButtonColor: '#d33',
+                confirmButtonText: 'Sim, remover!',
+                cancelButtonText: 'Cancelar',
+                //! DESLIGA o estilo padrão do SweetAlert
+                // buttonsStyling: false,
+                //! [ABC] Adicionei customClass para estilizar o SweetAlert2 com classes CSS personalizadas. Isso permite que você aplique estilos específicos ao popup, título, botões e ícone do alerta, melhorando a aparência visual da interface do usuário.
+                customClass: {
+                    popup: 'meu-swal-popup',
+                    title: 'meu-swal-titulo',
+                    confirmButton: 'meu-swal-btn-confirmar',
+                    cancelButton: 'meu-swal-btn-cancelar',
+                    icon: 'meu-swal-icone'
+                    // confirmButton: 'btn btn-danger',
+                    // cancelButton: 'btn btn-secondary'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    removerCandidato(candidato.id);
+                    listarCandidatos();
+                    Swal.fire({
+                        title: 'Removido!',
+                        text: 'O candidato foi removido.',
+                        icon: 'success'
+                    });
+                }
+            });
         }
 
         let arrSkills = [];
