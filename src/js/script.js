@@ -74,8 +74,11 @@ function salvar() {
     }
   };
 
+  //! pega a lista atual do storage
+  const lista = getCandidatos();
+
   if(id!=''){
-    let checkCandidato = candidatos.find(e=>e.id == candidato.id);
+    let checkCandidato = lista.find(e=>e.id == candidato.id);
     checkCandidato.cpf = candidato.cpf;
     checkCandidato.nome = candidato.nome;
     checkCandidato.celular = candidato.celular;
@@ -84,11 +87,13 @@ function salvar() {
     checkCandidato.nascimento = candidato.nascimento;
     checkCandidato.skills = candidato.skills;
   }else{
-    candidatos.push(candidato);
+    lista.push(candidato);
   }
 
   //* salvar a lista de canditatos atualizada no local storage
-  
+  //! persiste no localStorage
+  salvarCandidatos(lista);
+
   fecharModal();
   listarCandidatos();
 }

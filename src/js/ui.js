@@ -15,6 +15,9 @@ function listarCandidatos() {
     let tabela = document.getElementById("table-body");
     tabela.innerHTML = '';
 
+    // ! [ABC] Adicionei a função para ler do local storage, caso exista, para manter os dados persistentes entre as sessões do usuário.
+    const candidatos = getCandidatos(); 
+
     for (let candidato of candidatos) {
         let linha = document.createElement("tr");
 
