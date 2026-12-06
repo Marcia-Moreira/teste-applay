@@ -16,6 +16,10 @@ function abrirModal(candidato) {
     document.getElementById("skillHtml").checked = candidato.skills.html;
     document.getElementById("skillCss").checked = candidato.skills.css;
     document.getElementById("skillJs").checked = candidato.skills.js;
+
+    //! Reaplica a máscara sobre o valor que veio do storage (que está sem máscara)
+    $('#cpf').trigger('input');
+    $('#celular').trigger('input');
   }
 
   $('#candidatoModal').modal('show');
@@ -93,8 +97,12 @@ function salvar() {
 
 listarCandidatos();
 
-//Trecho resposável pelo filtro da tabela
+//Trecho responsável pelo filtro da tabela e Mascaras
 $(document).ready(function () {
+  //! Máscara de CPF, Celular, Nascimento, E-mail com jQuery Mask Plugin
+  $('#cpf').mask('000.000.000-00');
+  $('#celular').mask('(00) 00000-0000');
+  // Filtro de pesquisa na tabela de candidatos.
   $("#search").on("keyup", function () {
     var value = $(this).val().toLowerCase();
     $("#candidatos tbody tr").filter(function () {

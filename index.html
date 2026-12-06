@@ -69,19 +69,19 @@
               <input type="hidden" id="id"/>
               <!--! [ABC] Aplica .form-control em todos os inputs do modal: Bootstrap cuida de borda, padding, foco e estado de erro. Adiciona .mb-2 para espaçamento entre eles no mobile (onde a row empilha). O .col sem número vira .col-12 .col-md para empilhar no mobile e dividir no desktop. -->
               <div class="col-12 col-md">
-                <input type="text" id="cpf" class="form-control mb-2" placeholder="CPF"/>
+                <input type="text" id="cpf" class="form-control mb-2" placeholder="CPF" autocomplete="off"/>
               </div>
               <div class="col-12 col-md">
-                <input type="text" id="nome" class="form-control mb-2" placeholder="Nome"/>
+                <input type="text" id="nome" class="form-control mb-2" placeholder="Nome" autocomplete="name"/>
               </div>
               <div class="col-12 col-md">
-                <input type="text" id="celular" class="form-control mb-2" placeholder="Celular"/>
+                <input type="text" id="celular" class="form-control mb-2" placeholder="Celular" autocomplete="tel"/>
               </div>
               <div class="col-12 col-md">
-                <input type="text" id="email" class="form-control mb-2" placeholder="E-mail"/> 
+                <input type="text" id="email" class="form-control mb-2" placeholder="E-mail" autocomplete="email"/>
               </div>
               <div class="col-12 col-md">
-                <input type="date" id="nascimento" class="form-control mb-2" placeholder="Data Nascimento"/> 
+                <input type="date" id="nascimento" class="form-control mb-2" placeholder="Data Nascimento" autocomplete="off"/>
               </div>
             </div>
 
@@ -127,6 +127,9 @@
     
     <!-- JQUERY -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- jQuery Mask Plugin CND-->
+    <script src="https://cdn.jsdelivr.net/npm/jquery-mask-plugin@1.14.16/dist/jquery.mask.min.js"></script>
     
     <!-- BOOTSTRAP -->
     <!--! [ABC] Remove duplicidade: bootstrap.bundle.min.js já inclui o Popper. Os scripts bootstrap.min.js e popper.min.js avulsos eram redundantes e podiam causar conflito de ordem de carregamento. Deixa só o bundle na versão 5.3.8. -->
