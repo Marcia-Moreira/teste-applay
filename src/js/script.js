@@ -110,3 +110,11 @@ $(document).ready(function () {
     });
   });
 });
+
+//! Pra corrigir aviso de acessibilidade do Bootstrap ao fechar o modal
+//! (remove o foco do botão antes do aria-hidden ser aplicado)
+$(document).on('hide.bs.modal', '#candidatoModal', function () {
+  if (document.activeElement instanceof HTMLElement) {
+    document.activeElement.blur();
+  }
+});

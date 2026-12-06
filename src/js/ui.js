@@ -1,5 +1,16 @@
 //! O que quer dizer esse ui.js?
 
+//! Formata CPF dos já cadastrados (11 dígitos) para o padrão 000.000.000-00
+function formatarCPF(cpf) {
+    const digitos = cpf.replace(/\D/g, '');
+    return digitos.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+}
+//! Formatar celular dos já cadastrados (11 dígitos) para o padrão (00) 00000-0000
+function formatarCelular(celular) {
+    const digitos = celular.replace(/\D/g, '');
+    return digitos.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+}
+
 function listarCandidatos() {
     let tabela = document.getElementById("table-body");
     tabela.innerHTML = '';
@@ -47,9 +58,11 @@ function listarCandidatos() {
         arrSkills.push('JS');
         }
 
-        colunaCpf.appendChild(document.createTextNode(candidato.cpf));
+        //! Ajuste para Carregar os dados já formatados
+        colunaCpf.appendChild(document.createTextNode(formatarCPF(candidato.cpf)));
         colunaNome.appendChild(document.createTextNode(candidato.nome));
-        colunaCelular.appendChild(document.createTextNode(candidato.celular));
+        //! Ajuste para Carregar os dados já formatados
+        colunaCelular.appendChild(document.createTextNode(formatarCelular(candidato.celular)))
         colunaEmail.appendChild(document.createTextNode(candidato.email));
         colunaSexo.appendChild(document.createTextNode(candidato.sexo));
         colunaNascimento.appendChild(document.createTextNode(candidato.nascimento));
