@@ -33,9 +33,10 @@ function listarCandidatos() {
 
         // Funcionalidades botão editar
         let botaoEditar = document.createElement("button");
-        botaoEditar.innerHTML = 'Editar';
+        botaoEditar.className = 'btn btn-outline-warning btn-sm d-flex align-items-center justify-content-center gap-2 w-100 h-100';
+        botaoEditar.innerHTML = '<i class="fa-solid fa-pen"></i>Editar';
         //! [ABC] Mudei era btn-primary
-        botaoEditar.className = 'btn btn-warning';  
+        // botaoEditar.className = 'btn btn-warning';
         botaoEditar.onclick = function () {
         console.log('editar');
         abrirModal(candidato);
@@ -43,9 +44,10 @@ function listarCandidatos() {
 
         // Funcionalidades botão remover
         let botaoRemover = document.createElement("button");
-        botaoRemover.innerHTML = 'Remover';
+        botaoRemover.className = 'btn btn-outline-danger btn-sm d-flex align-items-center justify-content-center gap-2 w-100 h-100';
+        botaoRemover.innerHTML = '<i class="fa-solid fa-trash"></i>Remover';
         // ! [ABC] Adiciona classes do Bootstrap para estilizar o botão de remover como vermelho (btn-danger) e o botão de editar como azul (btn-primary). Isso melhora a aparência visual dos botões na interface do usuário.
-        botaoRemover.className = 'btn btn-danger';
+        // botaoRemover.className = 'btn btn-danger';
         botaoRemover.onclick = function () {
             // alert('Erro ao remover!');
             Swal.fire({

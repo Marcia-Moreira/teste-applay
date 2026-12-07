@@ -1,28 +1,36 @@
 /*! [ABC] Apagar pois não funciona com CDN Bootstrap */
 :root {
-  /* Paleta da marca */
-  --cor-primaria: #1e3a8a;
+  /* Paleta de marca */
+  --cor-primaria: #1e3a8a;      /* azul escuro — confiança, tecnologia */
+  --cor-primaria-hover: #172e6b;
   --cor-secundaria: #0d6efd;
-  --cor-sucesso: #198754;
-  --cor-erro: #dc3545;
+  --cor-secundaria-hover: #1060d8;    /* cinza — ações neutras */
+  --cor-sucesso: #198754;       /* verde — confirmação */
+  --cor-erro: #dc3545;          /* vermelho — erro, remoção */
   --cor-aviso: #ffc107;
-  --cor-neutro: #6c757d;
-  --cor-fundo: #f8f9fa;
-  --cor-texto: #212529;
+  --cor-neutro: #6c757d;         /* amarelo — atenção, edição */
+  --cor-fundo: #f8f9fa;         /* cinza claro — fundo */
+  --cor-texto: #212529;         /* quase preto — texto */
 }
-
 /* ======================================================== */
 /* CUSTOMIZAÇÃO/ESTILIZAÇÃO DOS BOTÕES BOOTSTRAP */
 /* ======================================================== */
 
 /* Botão primário (Novo Candidato, Salvar) - azul de confiança */
-.btn-primary {
+/* .btn-primary {
   --bs-btn-bg: #1e3a8a;
   --bs-btn-border-color: #1e3a8a;
   --bs-btn-hover-bg: #172e6b;
   --bs-btn-hover-border-color: #172e6b;
   --bs-btn-active-bg: #13244f;
   --bs-btn-active-border-color: #13244f;
+} */
+.btn-primary {
+  --bs-btn-bg: var(--cor-primaria);
+  --bs-btn-border-color: var(--cor-primaria);
+  --bs-btn-hover-bg: var(--cor-primaria-hover);
+  --bs-btn-hover-border-color: var(--cor-primaria-hover);
+  /* padding: 15px 15px; */
 }
 
 /* Botão secundário (Fechar) - cinza neutro */
@@ -33,6 +41,7 @@
   --bs-btn-hover-border-color: #5a6268;
   --bs-btn-active-bg: #4e555b;
   --bs-btn-active-border-color: #4e555b;
+  /* padding: 15px 15px; */
 }
 
 /* Botão de sucesso (Salvar, Confirmar) - verde de sucesso */
@@ -43,17 +52,19 @@
   --bs-btn-hover-border-color: #157347;
   --bs-btn-active-bg: #136c42;
   --bs-btn-active-border-color: #136c42;
+  /* padding: 10px 10px; */
 }
 
 /* Botão de erro (Excluir, Cancelar) - vermelho de erro */
-.btn-danger {
+/* .btn-danger {
   --bs-btn-bg: #dc3545;
   --bs-btn-border-color: #dc3545;
   --bs-btn-hover-bg: #bb2d3b;
   --bs-btn-hover-border-color: #bb2d3b;
   --bs-btn-active-bg: #a52834;
   --bs-btn-active-border-color: #a52834;
-}
+  padding: 10px 10px;
+} */
 
 /* Botão de aviso (Alerta, Atenção) - amarelo de aviso */
 .btn-warning {
@@ -63,6 +74,21 @@
   --bs-btn-hover-border-color: #eaa900;
   --bs-btn-active-bg: #d39e00;
   --bs-btn-active-border-color: #d39e00;
+  /* padding: 15px 20px; */
+}
+
+/* ======================================================== */
+
+.btn-outline-danger:hover,
+.btn-outline-warning:hover,
+.btn-outline-primary:hover,
+.btn-outline-secondary:hover {
+  box-shadow: 0 0 6px 2px currentColor;
+}
+
+#candidatos .btn {
+  padding: 4px 8px;
+  font-size: 0.8rem;
 }
 
 /* ======================================================== */
@@ -112,4 +138,6 @@
 /* ======================================================== */
 /* ======================================================== */
 /* ======================================================== */
+/* ======================================================== */
+
 /* ======================================================== */
