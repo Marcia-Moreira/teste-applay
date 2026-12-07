@@ -4,7 +4,7 @@
 
 <h3 align="center">
 
-Teste $\color{#00E5C3}{\textsf{\textbf{Applay}}}$ - Marcia Moreira
+$$\Large \textsf{\textbf{Teste }} {\color{#00E5C3}\textsf{\textbf{Applay}}} \textsf{\textbf{ - Marcia Moreira}}$$
 
 </h3>
 
@@ -213,6 +213,15 @@ flowchart TB
     class S,R,L,M,ST,V,RM p0
     class I p1
     class F entrega
+
+    %% Remove o fundo amarelo padrão dos subgraphs e aplica a paleta Applay
+    style P0 fill:#151E2E,stroke:#00E5C3,stroke-width:2px,color:#F8FAFC
+    style P1 fill:#151E2E,stroke:#00E5C3,stroke-width:2px,color:#F8FAFC
+    style ENTREGA fill:#151E2E,stroke:#00E5C3,stroke-width:2px,color:#F8FAFC
+
+    %% Deixa os containers internos invisíveis (sem caixa amarela)
+    style P0a fill:transparent,stroke:none
+    style P0b fill:transparent,stroke:none
 ```
 
 ## Roadmap de execução - detalhado
@@ -268,6 +277,17 @@ flowchart TB
     class D p2
     class K,RESP,GH,LAY p3
     class F entrega
+
+    %% Remove o fundo amarelo padrão dos subgraphs e aplica a paleta Applay
+    style P0 fill:#151E2E,stroke:#00E5C3,stroke-width:2px,color:#F8FAFC
+    style P1 fill:#151E2E,stroke:#00E5C3,stroke-width:2px,color:#F8FAFC
+    style P2 fill:#151E2E,stroke:#00E5C3,stroke-width:2px,color:#F8FAFC
+    style P3 fill:#151E2E,stroke:#00E5C3,stroke-width:2px,color:#F8FAFC
+    style ENTREGA fill:#151E2E,stroke:#00E5C3,stroke-width:2px,color:#F8FAFC
+
+    %% Deixa os containers internos invisíveis (sem caixa amarela)
+    style P0a fill:transparent,stroke:none
+    style P0b fill:transparent,stroke:none
 ```
 
 </details>
