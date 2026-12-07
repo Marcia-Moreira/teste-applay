@@ -16,10 +16,18 @@ function abrirModal(candidato) {
     document.getElementById("skillHtml").checked = candidato.skills.html;
     document.getElementById("skillCss").checked = candidato.skills.css;
     document.getElementById("skillJs").checked = candidato.skills.js;
+    
+    //* CPF ficará imutável após cadastro (regra de negócio)
+    document.getElementById("cpf").disabled = true;
+    document.getElementById("aviso-cpf").style.display = 'block';
 
     //! Reaplica a máscara sobre o valor que veio do storage (que está sem máscara)
     $('#cpf').trigger('input');
     $('#celular').trigger('input');
+  } else {
+    //* Novo cadastro: CPF liberado
+    document.getElementById("cpf").disabled = false;
+    document.getElementById("aviso-cpf").style.display = 'none';
   }
 
   $('#candidatoModal').modal('show');
@@ -41,6 +49,9 @@ function fecharModal() {
   document.getElementById("skillHtml").checked = false;
   document.getElementById("skillCss").checked = false;
   document.getElementById("skillJs").checked = false;
+  //* Destrava o CPF para o próximo cadastro
+  document.getElementById("cpf").disabled = false;
+  document.getElementById("aviso-cpf").style.display = 'none';
 }
 
 function salvar() {
@@ -54,10 +65,6 @@ function salvar() {
   let skillHtml = document.getElementById("skillHtml").checked;
   let skillCss = document.getElementById("skillCss").checked;
   let skillJs = document.getElementById("skillJs").checked;
-
-  // Fazer validações aqui
-  // TODO ativar validarFormulario() na branch feat/validacao-formulario
-  // Fazer validações aqui
 
   let candidato = {
     id: id!=''?id:new Date().getTime(),
@@ -73,6 +80,23 @@ function salvar() {
       js: skillJs
     }
   };
+
+  // Fazer validações aqui
+  //* Validação do Formulário: chama a função pura do validators.js e verifica o resultado
+  const resultadoValidacao = validarFormulario(candidato, getCandidatos());
+  if (!resultadoValidacao.valido) {
+    //* mostra os erros na tela e interrompe o salvamento
+    // alert(resultadoValidacao.erros.join('\n'));
+    // * SweetAlert2
+    Swal.fire({
+      title: 'Erro de validação',
+      html: resultadoValidacao.erros.join('<br>'),
+      icon: 'error',
+      confirmButtonText: 'OK'
+    });
+    return;
+  }
+  // Fazer validações aqui
 
   //! pega a lista atual do storage
   const lista = getCandidatos();
@@ -94,12 +118,20 @@ function salvar() {
   //! persiste no localStorage
   salvarCandidatos(lista);
 
+  //* Feedback Positivo
+  Swal.fire({
+  title: 'Salvo!',
+  text: 'Candidato cadastrado com sucesso.',
+  icon: 'success',
+  timer: 1500,
+  showConfirmButton: false
+});
+
   fecharModal();
   listarCandidatos();
 }
 
 //! `listarCandidatos` foi movida para ui.js (mexe no DOM). Chamada abaixo usa a versão global.
-
 listarCandidatos();
 
 //Trecho responsável pelo filtro da tabela e Mascaras
@@ -118,8 +150,17 @@ $(document).ready(function () {
 
 //! Pra corrigir aviso de acessibilidade do Bootstrap ao fechar o modal
 //! (remove o foco do botão antes do aria-hidden ser aplicado)
-$(document).on('hide.bs.modal', '#candidatoModal', function () {
-  if (document.activeElement instanceof HTMLElement) {
-    document.activeElement.blur();
-  }
-});
+const modalCandidatoEl = document.getElementById('candidatoModal');
+
+if (modalCandidatoEl) {
+  modalCandidatoEl.addEventListener('hide.bs.modal', () => {
+    if (document.activeElement) {
+      document.activeElement.blur();
+    }
+    modalCandidatoEl.inert = true;
+  });
+
+  modalCandidatoEl.addEventListener('show.bs.modal', () => {
+    modalCandidatoEl.inert = false;
+  });
+}
