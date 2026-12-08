@@ -12,7 +12,10 @@ function abrirModal(candidato) {
     }else{
       document.getElementById("sexoFeminino").checked = true;
     }
-    document.getElementById("nascimento").value = candidato.nascimento.split('/').reverse().join('-');
+    // document.getElementById("nascimento").value = candidato.nascimento.split('/').reverse().join('-');
+    document.getElementById("nascimento").value = candidato.nascimento.includes('-')
+      ? candidato.nascimento.split('-').reverse().join('/')
+      : candidato.nascimento;
     document.getElementById("skillHtml").checked = candidato.skills.html;
     document.getElementById("skillCss").checked = candidato.skills.css;
     document.getElementById("skillJs").checked = candidato.skills.js;
@@ -21,9 +24,9 @@ function abrirModal(candidato) {
     document.getElementById("cpf").disabled = true;
     document.getElementById("aviso-cpf").style.display = 'block';
 
-    //! Reaplica a máscara sobre o valor que veio do storage (que está sem máscara)
     $('#cpf').trigger('input');
     $('#celular').trigger('input');
+    $('#nascimento').trigger('input');
   } else {
     //* Novo cadastro: CPF liberado
     document.getElementById("cpf").disabled = false;
@@ -60,7 +63,8 @@ function salvar() {
   let nome = document.getElementById("nome").value;
   let celular = document.getElementById("celular").value;
   let email = document.getElementById("email").value;
-  let nascimento = document.getElementById("nascimento").value.split('-').reverse().join('/');
+  // let nascimento = document.getElementById("nascimento").value.split('-').reverse().join('/');
+  let nascimento = document.getElementById("nascimento").value;
   let sexo = document.getElementById("sexoMasculino").checked;
   let skillHtml = document.getElementById("skillHtml").checked;
   let skillCss = document.getElementById("skillCss").checked;
@@ -99,7 +103,6 @@ function salvar() {
   }
   // Fazer validações aqui
 
-  //! pega a lista atual do storage
   const lista = getCandidatos();
 
   if(id!=''){
@@ -116,7 +119,6 @@ function salvar() {
   }
 
   //* salvar a lista de canditatos atualizada no local storage
-  //! persiste no localStorage
   salvarCandidatos(lista);
 
   //* Feedback Positivo
@@ -132,14 +134,14 @@ function salvar() {
   listarCandidatos();
 }
 
-//! `listarCandidatos` foi movida para ui.js (mexe no DOM). Chamada abaixo usa a versão global.
 listarCandidatos();
 
 //Trecho responsável pelo filtro da tabela, Mascaras e Navegação
 $(document).ready(function () {
-  // Máscara de CPF e Celular com jQuery Mask Plugin
+  // Máscara de CPF, Celular e Nascimento com jQuery Mask Plugin
   $('#cpf').mask('000.000.000-00');
   $('#celular').mask('(00) 00000-0000');
+  $('#nascimento').mask('00/00/0000');
 
   // Pula foco quando CPF completo
   $('#cpf').on('input', function() {
@@ -165,8 +167,6 @@ $(document).ready(function () {
     }
   });
 
-  // TODO: limitar ano a 4 dígitos no campo de data (ver "Limitações conhecidas" no README)
-
   // Filtro de pesquisa na tabela de candidatos.
   $("#search").on("keyup", function () {
     var value = $(this).val().toLowerCase();
@@ -176,8 +176,6 @@ $(document).ready(function () {
   });
 });
 
-//! Pra corrigir aviso de acessibilidade do Bootstrap ao fechar o modal
-//! (remove o foco do botão antes do aria-hidden ser aplicado)
 const modalCandidatoEl = document.getElementById('candidatoModal');
 
 if (modalCandidatoEl) {

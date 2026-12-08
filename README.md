@@ -27,7 +27,7 @@ O que foi aprendido: ler código alheio, tomar decisões técnicas com justifica
 **Repositorio:** [https://github.com/Marcia-Moreira/teste-applay](https://github.com/Marcia-Moreira/teste-applay)
 
 <!-- *============================================= -->
-## Enunciado Original do Teste Applay (details)
+## Enunciado Original do Teste Applay
 
 <details><summary><strong>📌 Enunciado original do Teste Applay (clique para expandir)</strong></summary>
 
@@ -79,13 +79,25 @@ O que foi aprendido: ler código alheio, tomar decisões técnicas com justifica
 <!-- *============================================= -->
 ## Demonstração
 
-> **Nota:** as imagens serão geradas logo que redefinidas as cores do front-end
 
-![Demonstração do app - fluxo de cadastro](assets/demo/demo.gif)
+>
 
-> Se o GIF não carregar, acesse a [Demo online neste link](https://marcia-moreira.github.io/teste-applay/).
 
-![Imagens Tabela de candidatos](assets/demo/print-tabela.png)
+<div align="center">
+  <img src="assets/demo/demo-gif-applay.gif" alt="Demonstração do fluxo completo" width="760" />
+  <br />
+  <br />
+  <sub><em>Fluxo completo: cadastro, validação, edição com CPF bloqueado e exclusão.</em></sub>
+</div>
+
+<div align="center">
+  <img src="assets/demo/print-capa-g.png" alt="Tela inicial" width="800" />
+  &nbsp;&nbsp;
+</div>
+
+> Se a Demo não carregar, acesse a [Demonstração do app - fluxo de cadastro](assets/demo/demo-gif-applay.gif)
+
+> Se a imagem não carregar, acesse a [Demo online neste link](https://marcia-moreira.github.io/teste-applay/).
 
 ## Funcionalidades
 
@@ -107,7 +119,7 @@ O que foi aprendido: ler código alheio, tomar decisões técnicas com justifica
 | CPF válido | Algoritmo dos dígitos verificadores (módulo 11), não só regex |
 | CPF único | Não pode haver dois candidatos com o mesmo CPF |
 | CPF imutável | Após o cadastro, o CPF não pode ser editado (campo desabilitado) |
-| Idade mínima | Candidato deve ter mais de 16 anos (considerando mês e dia) |
+| Idade mínima | Candidato deve ter mais de 16 anos (considerando mês, dia e faixa válida a partir de 1920) |
 | Nome completo | Mínimo nome + sobrenome (2 palavras) |
 | Habilidade | Pelo menos uma marcada |
 | Campos obrigatórios | Todos os campos do formulário |
@@ -127,13 +139,20 @@ O que foi aprendido: ler código alheio, tomar decisões técnicas com justifica
 
 ## Como rodar
 
-```powershell
 - Clone o repositório:
+
+```bash
 git clone https://github.com/Marcia-Moreira/teste-applay.git
-- Entre na Pasta: cd teste-applay
+```
+
+- Entre na Pasta:
+
+```bash
+cd teste-applay
+```
+
 - Abra o index.html no navegador
 - Ou use o Live Server do VS Code
-```
 
 ## Como testar
 
@@ -152,9 +171,9 @@ git clone https://github.com/Marcia-Moreira/teste-applay.git
 
 ### 2- Testes de persistência
 
-- Cadastrar candidato → recarregar (F5) → candidato persiste
-- Editar candidato → recarregar → alteração persiste
-- Remover candidato → recarregar → remoção persiste
+- Cadastrar candidato -> recarregar (F5) -> candidato persiste
+- Editar candidato -> recarregar -> alteração persiste
+- Remover candidato -> recarregar -> remoção persiste
 
 ## Reestruturação do projeto
 
@@ -169,7 +188,6 @@ graph TD
     A --> D[index.html<br/>entrada + CDNs Bootstrap/jQuery]
     A --> E[assets/<br/>imagens de referência + demo]
     A --> F[src/]
-    A --> G[_rascunho/<br/>ignorado pelo git]
     F --> H[css/styles.css<br/>custom + variáveis + a11y]
     F --> I[js/script.js<br/>orquestrador]
     F --> J[js/validators.js<br/>funções puras de validação]
@@ -298,7 +316,7 @@ flowchart TB
 🟠 Laranja P1 - Diferencial barato — alto impacto, baixo esforço  
 🔵 Azul P2 - Diferencial de polish — se sobrar tempo  
 ⚪ Cinza P3 - Nice-to-have — não bloqueia entrega  
-🟢 Verde P **Entrega** | Publicação e fechamento |
+🟢 Verde **Entrega** | Publicação e fechamento |
 
 ## Estratégia de Branches
 
@@ -330,7 +348,7 @@ A identidade visual segue uma paleta clara e moderna, com tema claro ativo (Boot
 | `--applay-cyan` | `#00E5C3` | Logo, destaques | 13:1 sobre escuro |
 | `--applay-blue` | `#2563EB` | Botões principais, título do SweetAlert | 5.1:1 sobre branco |
 | `--applay-text-light` | `#F8FAFC` | Texto sobre fundo escuro | 15:1 sobre escuro |
-| `--applay-text-muted` | `#94A3B8` | Texto secundário, labels esmaecidas | 6.75:1 sobre branco |
+| `--applay-text-muted` | `#94A3B8` | Texto secundário, labels esmaecidas | 6.75:1 sobre escuro |
 | `--applay-text-on-cyan` | `#0B0E14` | Texto escuro sobre ciano | 11.8:1 sobre ciano |
 
 ### Cores de status (Bootstrap, não sobrescritas)
@@ -353,21 +371,10 @@ A identidade visual segue uma paleta clara e moderna, com tema claro ativo (Boot
 **Status:** O aviso persiste. A correção oficial está prevista para o Bootstrap 6.  
 **Impacto:** Nenhum. O aplicativo funciona normalmente.
 
-### Digitação do ano no campo de data
-
-**Onde aparece:** Campo de data de nascimento (`#nascimento`), no modal de cadastro/edição.
-**Comportamento:** O `<input type="date">` permite digitar mais de 4 dígitos no ano (ex: `198111`). O `max="2099-12-31"` não bloqueia a digitação; só valida o valor final.
-**Causa:** O `type="date"` é um controle nativo do navegador. O Chrome permite até 6 dígitos no segmento de ano por design, e o JavaScript tem controle limitado sobre essa digitação.
-**O que foi tentado:** Listeners de `input`, `change` e `blur` com truncamento e limpeza. Nenhum funcionou de forma confiável porque o Chrome não dispara os eventos no momento esperado ou ignora a reatribuição de `value` em datas inválidas.
-**Status:** O campo permite anos inválidos. A validação de idade ainda roda quando o valor é uma data válida, mas o usuário pode digitar um ano maluco sem correção imediata.
-**Impacto:** Baixo. Não quebra o app, mas é um ponto de atrito de UX.
-**Solução Possível:** Trocar por um datepicker customizado (ex: Flatpickr) ou `type="text"` com máscara e validação própria.
-
 ## Melhorias futuras
 
 - **Substituir a tabela por cards em telas pequenas:** atualmente a tabela tem 9 colunas e, em telas menores, o usuário precisa rolar horizontalmente. A solução ideal de mercado seria renderizar cada candidato como um card (dados em duas linhas + botões no rodapé), eliminando a rolagem horizontal.
-- **Organizar e refinar o CSS:** remover blocos comentados, unificar variáveis de paleta, revisar contraste WCAG AA.
-- **Ajustar paleta às cores oficiais da Applay** (se disponíveis).
+- **Ativar tema escuro dinâmico (Dark Mode):** alternar em tempo real entre o tema claro atual e o tema escuro já mapeado nas variáveis.
 - **Adicionar testes automatizados** (Jest para `validators.js`, Playwright para fluxo completo).
 - **Melhorar acessibilidade:** revisar `aria-label`, navegação por teclado, leitores de tela.
 - **Adicionar backend** (API + MongoDB) para persistência real e CPF único via índice no banco.

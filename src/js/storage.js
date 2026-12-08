@@ -1,14 +1,7 @@
 //*ler do local storage aqui
-// ! [ABC] Apaguei o array hard-coded de candidatos e adicionei a função para ler do local storage, caso exista, para manter os dados persistentes entre as sessões do usuário.
-//! Apagar o tratamento do local storage, pois agora ele está sendo feito no arquivo storage.js
-// let candidatos = [
-//     { id: "1", cpf: "42604610876", nome: "Lucas Vieira Dias", celular: "11957770782", email: "lvdias98@gmail.com", sexo: "Masculino", nascimento: "01/12/1998", skills: { html: true, css: true, js: true } },
-//     { id: "2", cpf: "42604610876", nome: "Nelson Santana", celular: "11957770782", email: "lvdias98@gmail.com", sexo: "Masculino", nascimento: "01/12/1998", skills: { html: true, css: true, js: true } },
-// ];
 
 const STORAGE_KEY = 'candidatos';
 
-// ! [ABC] Adicionei a função para ler do local storage, caso exista, para manter os dados persistentes entre as sessões do usuário.
 const CANDIDATOS_INICIAIS = [
     { id: "1", cpf: "42604610876", nome: "Lucas Vieira Dias", celular: "11957770782", email: "lvdias98@gmail.com", sexo: "Masculino", nascimento: "01/12/1998", skills: { html: true, css: true, js: true } },
     { id: "2", cpf: "08671651441", nome: "Nelson Santana", celular: "11988776655", email: "nelson.santana@email.com", sexo: "Masculino", nascimento: "01/12/1996", skills: { html: true, css: false, js: true } },
@@ -21,7 +14,7 @@ function getCandidatos() {
         if (raw) {
             return JSON.parse(raw);
         }
-        //! Primeira vez: storage vazio. Popular com os iniciais.
+        //* Primeira vez: storage vazio. Popular com os iniciais.
         salvarCandidatos(CANDIDATOS_INICIAIS);
         return CANDIDATOS_INICIAIS;
     } catch (e) {
@@ -38,7 +31,6 @@ function salvarCandidatos(lista) {
     }
 }
 
-//! [ABC] Para remover um candidato pelo id e peristir a lista atualizada sem esse id
 function removerCandidato(id) {
     const lista = getCandidatos().filter(c => c.id != id);
     salvarCandidatos(lista);

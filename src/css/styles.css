@@ -40,6 +40,7 @@
     color: var(--applay-text-muted);
     font-size: 1.3rem;
 }
+
 /* ===== BOTÕES ===== */
 .btn-outline-primary,
 .btn-outline-danger,
@@ -62,11 +63,27 @@
     --bs-btn-hover-bg: #1D4ED8;
     --bs-btn-hover-border-color: #1D4ED8;
 }
+
+#candidatos .btn {
+    width: 100px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+/* no mobile - quadrado */
+@media (max-width: 575px) {
+    #candidatos .btn {
+        width: 44px;
+        min-width: 44px;
+    }
+}
+
 /* ===== TABELA ===== */
 #candidatos td:nth-child(2) {
     white-space: normal;
     word-wrap: break-word;
 }
+
 /* ===== SWEETALERT2 (customização com identidade Applay) ===== */
 .meu-swal-popup {
     border-radius: 12px;
@@ -109,7 +126,6 @@
 }
 
 /* ===== RESPONSIVIDADE DE TELA ===== */
-/* Responsividade da Tabela/Lista no tablet*/
 @media (max-width: 992px) {
     #candidatos {
         font-size: 0.85rem;
@@ -117,4 +133,32 @@
     #candidatos td, #candidatos th {
         padding: 0.4rem;
     }
+}
+
+/* ===== ESTILIZAÇÃO DA BARRA DE ROLAGEM ===== */
+.table-responsive::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: #F1F5F9;
+    border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: var(--applay-dark, #0B0E14);
+    border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    background: var(--applay-cyan, #00E5C3);
+}
+
+/* ===== AJUSTES LAYOUT ===== */
+/* E-mail: corta com "..." se passar da largura */
+#candidatos td.text-truncate {
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }

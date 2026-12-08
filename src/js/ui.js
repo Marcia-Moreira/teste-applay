@@ -1,11 +1,8 @@
-//! O que quer dizer esse ui.js?
-
-//! Formata CPF dos já cadastrados (11 dígitos) para o padrão 000.000.000-00
 function formatarCPF(cpf) {
     const digitos = cpf.replace(/\D/g, '');
     return digitos.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
 }
-//! Formatar celular dos já cadastrados (11 dígitos) para o padrão (00) 00000-0000
+// Formatar celular dos já cadastrados (11 dígitos) para o padrão (00) 00000-0000
 function formatarCelular(celular) {
     const digitos = celular.replace(/\D/g, '');
     return digitos.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
@@ -15,27 +12,39 @@ function listarCandidatos() {
     let tabela = document.getElementById("table-body");
     tabela.innerHTML = '';
 
-    // ! [ABC] Adicionei a função para ler do local storage, caso exista, para manter os dados persistentes entre as sessões do usuário.
-    const candidatos = getCandidatos(); 
+    const candidatos = getCandidatos();
 
     for (let candidato of candidatos) {
         let linha = document.createElement("tr");
 
         let colunaCpf = document.createElement("td");
+        colunaCpf.className = "text-nowrap";
+
         let colunaNome = document.createElement("td");
+        colunaNome.className = "text-nowrap";
+
         let colunaCelular = document.createElement("td");
+        colunaCelular.className = "text-nowrap";
+
         let colunaEmail = document.createElement("td");
+        colunaEmail.className = "text-truncate";
+        colunaEmail.style.maxWidth = "180px";
+        colunaEmail.title = candidato.email;
+
         let colunaSexo = document.createElement("td");
         let colunaNascimento = document.createElement("td");
+        colunaNascimento.className = "text-nowrap";
+
         let colunaSkills = document.createElement("td");
+        colunaSkills.className = "text-nowrap";
+        
         let colunaEditar = document.createElement("td");
         let colunaRemover = document.createElement("td");
 
         // Funcionalidades botão editar
         let botaoEditar = document.createElement("button");
         botaoEditar.className = 'btn btn-outline-warning btn-sm d-flex align-items-center justify-content-center gap-2 w-100 h-100';
-        botaoEditar.innerHTML = '<i class="fa-solid fa-pen"></i>Editar';
-        //! [ABC] Mudei era btn-primary
+        botaoEditar.innerHTML = '<i class="fa-solid fa-pen"></i><span class="d-none d-sm-inline ms-1">Editar</span>';
         // botaoEditar.className = 'btn btn-warning';
         botaoEditar.onclick = function () {
         console.log('editar');
@@ -45,8 +54,7 @@ function listarCandidatos() {
         // Funcionalidades botão remover
         let botaoRemover = document.createElement("button");
         botaoRemover.className = 'btn btn-outline-danger btn-sm d-flex align-items-center justify-content-center gap-2 w-100 h-100';
-        botaoRemover.innerHTML = '<i class="fa-solid fa-trash"></i>Remover';
-        // ! [ABC] Adiciona classes do Bootstrap para estilizar o botão de remover como vermelho (btn-danger) e o botão de editar como azul (btn-primary). Isso melhora a aparência visual dos botões na interface do usuário.
+        botaoRemover.innerHTML = '<i class="fa-solid fa-trash"></i><span class="d-none d-sm-inline ms-1">Remover</span>';
         // botaoRemover.className = 'btn btn-danger';
         botaoRemover.onclick = function () {
             // alert('Erro ao remover!');
@@ -55,13 +63,9 @@ function listarCandidatos() {
                 text: `Tem certeza que deseja remover ${candidato.nome}?`,
                 icon: 'warning',
                 showCancelButton: true,
-                //! confirmButtonColor: '#3085d6',
-                //! cancelButtonColor: '#d33',
                 confirmButtonText: 'Sim, remover!',
                 cancelButtonText: 'Cancelar',
-                //! DESLIGA o estilo padrão do SweetAlert
                 // buttonsStyling: false,
-                //! [ABC] Adicionei customClass para estilizar o SweetAlert2 com classes CSS personalizadas. Isso permite que você aplique estilos específicos ao popup, título, botões e ícone do alerta, melhorando a aparência visual da interface do usuário.
                 customClass: {
                     popup: 'meu-swal-popup',
                     title: 'meu-swal-titulo',
@@ -95,10 +99,9 @@ function listarCandidatos() {
         arrSkills.push('JS');
         }
 
-        //! Ajuste para Carregar os dados já formatados
+        // Ajuste para Carregar os dados já formatados
         colunaCpf.appendChild(document.createTextNode(formatarCPF(candidato.cpf)));
         colunaNome.appendChild(document.createTextNode(candidato.nome));
-        //! Ajuste para Carregar os dados já formatados
         colunaCelular.appendChild(document.createTextNode(formatarCelular(candidato.celular)))
         colunaEmail.appendChild(document.createTextNode(candidato.email));
         colunaSexo.appendChild(document.createTextNode(candidato.sexo));
