@@ -134,11 +134,38 @@ function salvar() {
 //! `listarCandidatos` foi movida para ui.js (mexe no DOM). Chamada abaixo usa a versão global.
 listarCandidatos();
 
-//Trecho responsável pelo filtro da tabela e Mascaras
+//Trecho responsável pelo filtro da tabela, Mascaras e Navegação
 $(document).ready(function () {
-  //! Máscara de CPF, Celular, Nascimento, E-mail com jQuery Mask Plugin
+  // Máscara de CPF e Celular com jQuery Mask Plugin
   $('#cpf').mask('000.000.000-00');
   $('#celular').mask('(00) 00000-0000');
+
+  // Pula foco quando CPF completo
+  $('#cpf').on('input', function() {
+    if ($(this).val().replace(/\D/g, '').length === 11) {
+      $('#nome').focus();
+    }
+  });
+
+  // Pula foco quando celular completo
+  $('#celular').on('input', function() {
+    if ($(this).val().replace(/\D/g, '').length === 11) {
+      $('#email').focus();
+    }
+  });
+
+  // Move o foco do e-mail para a data assim que o e-mail parecer completo
+  $('#email').on('input', function() {
+    const valor = $(this).val();
+    if (valor.includes('@') && valor.split('@')[1]?.includes('.')) {
+      setTimeout(() => {
+        $('#nascimento').focus();
+      }, 10);
+    }
+  });
+
+  // TODO: limitar ano a 4 dígitos no campo de data (ver "Limitações conhecidas" no README)
+
   // Filtro de pesquisa na tabela de candidatos.
   $("#search").on("keyup", function () {
     var value = $(this).val().toLowerCase();

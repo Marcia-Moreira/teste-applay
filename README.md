@@ -346,6 +346,16 @@ flowchart TB
 **Status:** O aviso persiste. A correção oficial está prevista para o Bootstrap 6.  
 **Impacto:** Nenhum. O aplicativo funciona normalmente.
 
+### Digitação do ano no campo de data
+
+**Onde aparece:** Campo de data de nascimento (`#nascimento`), no modal de cadastro/edição.
+**Comportamento:** O `<input type="date">` permite digitar mais de 4 dígitos no ano (ex: `198111`). O `max="2099-12-31"` não bloqueia a digitação; só valida o valor final.
+**Causa:** O `type="date"` é um controle nativo do navegador. O Chrome permite até 6 dígitos no segmento de ano por design, e o JavaScript tem controle limitado sobre essa digitação.
+**O que foi tentado:** Listeners de `input`, `change` e `blur` com truncamento e limpeza. Nenhum funcionou de forma confiável porque o Chrome não dispara os eventos no momento esperado ou ignora a reatribuição de `value` em datas inválidas.
+**Status:** O campo permite anos inválidos. A validação de idade ainda roda quando o valor é uma data válida, mas o usuário pode digitar um ano maluco sem correção imediata.
+**Impacto:** Baixo. Não quebra o app, mas é um ponto de atrito de UX.
+**Solução Possível:** Trocar por um datepicker customizado (ex: Flatpickr) ou `type="text"` com máscara e validação própria.
+
 ## Melhorias futuras
 
 - **Substituir a tabela por cards em telas pequenas:** atualmente a tabela tem 9 colunas e, em telas menores, o usuário precisa rolar horizontalmente. A solução ideal de mercado seria renderizar cada candidato como um card (dados em duas linhas + botões no rodapé), eliminando a rolagem horizontal.
