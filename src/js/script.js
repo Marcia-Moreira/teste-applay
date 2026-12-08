@@ -92,7 +92,8 @@ function salvar() {
       title: 'Erro de validação',
       html: resultadoValidacao.erros.join('<br>'),
       icon: 'error',
-      confirmButtonText: 'OK'
+      confirmButtonText: 'OK',
+      confirmButtonColor: '#2563EB',
     });
     return;
   }

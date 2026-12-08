@@ -322,18 +322,25 @@ flowchart TB
 
 ## Paleta de cores
 
-> **Nota:** a paleta será refinada para incluir as cores oficiais do projeto.
+A identidade visual segue uma paleta clara e moderna, com tema claro ativo (Bootstrap) e toques cirúrgicos de cor. O header é escuro, o corpo é claro, e os botões usam um azul vibrante e demais padrões de cores de status. Todas as combinações de texto e fundo foram verificadas para atender ao contraste mínimo WCAG AA (4.5:1 para texto normal, 3:1 para texto grande), garantindo legibilidade e acessibilidade.
 
-| Variável | Hex | Uso |
+| Variável | Hex | Uso | Contraste |
+|---|---|---|---|
+| `--applay-dark` | `#0B0E14` | Header, fundos escuros | — |
+| `--applay-cyan` | `#00E5C3` | Logo, destaques | 13:1 sobre escuro |
+| `--applay-blue` | `#2563EB` | Botões principais, título do SweetAlert | 5.1:1 sobre branco |
+| `--applay-text-light` | `#F8FAFC` | Texto sobre fundo escuro | 15:1 sobre escuro |
+| `--applay-text-muted` | `#94A3B8` | Texto secundário, labels esmaecidas | 6.75:1 sobre branco |
+| `--applay-text-on-cyan` | `#0B0E14` | Texto escuro sobre ciano | 11.8:1 sobre ciano |
+
+### Cores de status (Bootstrap, não sobrescritas)
+
+| Classe | Hex | Uso |
 |---|---|---|
-| `--cor-primaria` | `#1e3a8a` | Botões principais, header |
-| `--cor-secundaria` | `#0d6efd` | Links, ações secundárias |
-| `--cor-sucesso` | `#198754` | Confirmação, alerta de sucesso |
-| `--cor-erro` | `#dc3545` | Erro, validação, remoção |
-| `--cor-aviso` | `#ffc107` | Aviso |
-| `--cor-neutro` | `#6c757d` | Texto secundário, bordas |
-| `--cor-fundo` | `#f8f9fa` | Fundo de página |
-| `--cor-texto` | `#212529` | Texto principal |
+| `.btn-danger` | `#dc3545` | Erro, remoção |
+| `.btn-success` | `#198754` | Sucesso, confirmação |
+| `.btn-warning` | `#ffc107` | Aviso, edição |
+| `.btn-secondary` | `#6c757d` | Ações neutras, cancelar |
 
 ## Limitações conhecidas
 

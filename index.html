@@ -17,9 +17,16 @@
 
     <title>SISTEMA DE CADASTRO DE CANDIDATOS</title>
   </head>
-  <body class="bg-dark">
+  <body class="bg-light">
+    <!-- HEADER APPLAY (NOVO) -->
+    <header class="applay-header">
+      <div class="container d-flex align-items-center justify-content-between py-3">
+        <span class="applay-logo">&lt;teste applay/&gt;</span>
+        <span class="applay-tagline">Sistema de Cadastro de Candidatos</span>
+      </div>
+    </header>
     <!--! [ABC] Envolve o conteúdo num .card com .shadow-sm para dar elevação visual sutil (padrão Bootstrap). Troca w-100 por form-control no input de busca (componente Bootstrap) e aplica btn btn-primary no botão de novo candidato. O col-2 vira col-md-3 col-lg-2 para não comprimir no mobile. -->
-    <div class="container mt-4">
+    <div class="container-fluid mt-4 px-3 px-lg-4">
       <div class="main card shadow-sm p-4 bg-white rounded">
 
         <h3 class="mb-3">Lista de candidatos</h3>
@@ -36,8 +43,8 @@
   
         <!--! [ABC] Aplica .table e .table-hover: o .table dá padding, bordas e alinhamento padrão; .table-hover destaca a linha ao passar o mouse. .table-responsive envolve a tabela para scroll horizontal no mobile (não deixa a tabela vazar a tela). -->
         <div class="table-responsive">
-          <table id="candidatos" class="table table-hover align-middle mb-0">
-            <thead>
+          <table id="candidatos" class="table table-sm table-hover align-middle mb-0">
+            <thead class="fw-semibold">
               <tr>
                 <td>CPF</td>
                 <td>Nome</td>
@@ -68,7 +75,7 @@
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body">
-            <div class="row mb-3">
+            <div class="row g-3">
               <input type="hidden" id="id"/>
               <!--! [ABC] Aplica .form-control em todos os inputs do modal: Bootstrap cuida de borda, padding, foco e estado de erro. Adiciona .mb-2 para espaçamento entre eles no mobile (onde a row empilha). O .col sem número vira .col-12 .col-md para empilhar no mobile e dividir no desktop. -->
               <div class="col-12 col-md">
@@ -77,47 +84,54 @@
                   O CPF não pode ser alterado após o cadastro.
                 </small>
               </div>
-              <div class="col-12 col-md">
+              <div class="col-12 col-md-6">
                 <input type="text" id="nome" class="form-control mb-2" placeholder="Nome" autocomplete="name"/>
               </div>
-              <div class="col-12 col-md">
+              <div class="col-12 col-md-6">
                 <input type="text" id="celular" class="form-control mb-2" placeholder="Celular" autocomplete="tel"/>
               </div>
-              <div class="col-12 col-md">
+              <div class="col-12 col-md-6">
                 <input type="email" id="email" class="form-control mb-2" placeholder="E-mail" autocomplete="email"/>
               </div>
-              <div class="col-12 col-md">
+              <div class="col-12 col-md-6">
+                <label for="nascimento" class="form-label text-muted">Data de Nascimento:</label>
                 <input type="date" id="nascimento" class="form-control mb-2" placeholder="Data Nascimento" autocomplete="off" min="1900-01-01" max="2099-12-31"/>
               </div>
             </div>
-
+            <!-- Seletor Sexo -->
             <div class="row mb-3">
-              <div class="col">
-                <div class="form-check">
-                  <input class="form-check-input" type="radio" name="sexo" id="sexoMasculino" checked>
-                  <label class="form-check-label" for="sexoMasculino">Masculino</label>
-                </div>
-                <div class="form-check">
-                  <input class="form-check-input" type="radio" name="sexo" id="sexoFeminino">
-                  <label class="form-check-label" for="sexoFeminino">Feminino</label>
+              <div class="col-12">
+                <span class="form-label text-muted d-block">Sexo</span>
+                <div class="d-flex flex-column flex-md-row gap-2 gap-md-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="sexo" id="sexoMasculino" checked>
+                    <label class="form-check-label" for="sexoMasculino">Masculino</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="sexo" id="sexoFeminino">
+                    <label class="form-check-label" for="sexoFeminino">Feminino</label>
+                  </div>
                 </div>
               </div>
             </div>
-
-            <div class="row">
-              <div class="col">
-                <div class="form-check">
-                  <!--! [ABC] O checkbox já tinha .form-check-input, mas o value="" vazio não identifica a habilidade. Adiciona value="html" (e css/js nos demais) para que o valor seja capturável via JS no futuro (branch de validação). Não muda comportamento atual porque o script.js lê pelo id, não pelo value. -->
-                  <input class="form-check-input" type="checkbox" value="html" id="skillHtml">
-                  <label class="form-check-label" for="skillHtml">HTML</label>
-                </div>
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" value="css" id="skillCss">
-                  <label class="form-check-label" for="skillCss">CSS</label>
-                </div>
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" value="js" id="skillJs">
-                  <label class="form-check-label" for="skillJs">JS</label>
+            <!-- Seletor Skills -->
+            <div class="row mb-3">
+              <div class="col-12">
+                <span class="form-label text-muted d-block">Habilidades</span>
+                <div class="d-flex flex-column flex-md-row gap-2 gap-md-3">
+                  <div class="form-check">
+                    <!--! [ABC] O checkbox já tinha .form-check-input, mas o value="" vazio não identifica a habilidade. Adiciona value="html" (e css/js nos demais) para que o valor seja capturável via JS no futuro (branch de validação). Não muda comportamento atual porque o script.js lê pelo id, não pelo value. -->
+                    <input class="form-check-input" type="checkbox" value="html" id="skillHtml">
+                    <label class="form-check-label" for="skillHtml">HTML</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="css" id="skillCss">
+                    <label class="form-check-label" for="skillCss">CSS</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="js" id="skillJs">
+                    <label class="form-check-label" for="skillJs">JS</label>
+                  </div>
                 </div>
               </div>
             </div>

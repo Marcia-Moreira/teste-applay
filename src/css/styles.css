@@ -1,143 +1,120 @@
-/*! [ABC] Apagar pois não funciona com CDN Bootstrap */
+/* ===== VARIÁVEIS ===== */
 :root {
-  /* Paleta de marca */
-  --cor-primaria: #1e3a8a;      /* azul escuro — confiança, tecnologia */
-  --cor-primaria-hover: #172e6b;
-  --cor-secundaria: #0d6efd;
-  --cor-secundaria-hover: #1060d8;    /* cinza — ações neutras */
-  --cor-sucesso: #198754;       /* verde — confirmação */
-  --cor-erro: #dc3545;          /* vermelho — erro, remoção */
-  --cor-aviso: #ffc107;
-  --cor-neutro: #6c757d;         /* amarelo — atenção, edição */
-  --cor-fundo: #f8f9fa;         /* cinza claro — fundo */
-  --cor-texto: #212529;         /* quase preto — texto */
-}
-/* ======================================================== */
-/* CUSTOMIZAÇÃO/ESTILIZAÇÃO DOS BOTÕES BOOTSTRAP */
-/* ======================================================== */
-
-/* Botão primário (Novo Candidato, Salvar) - azul de confiança */
-/* .btn-primary {
-  --bs-btn-bg: #1e3a8a;
-  --bs-btn-border-color: #1e3a8a;
-  --bs-btn-hover-bg: #172e6b;
-  --bs-btn-hover-border-color: #172e6b;
-  --bs-btn-active-bg: #13244f;
-  --bs-btn-active-border-color: #13244f;
-} */
-.btn-primary {
-  --bs-btn-bg: var(--cor-primaria);
-  --bs-btn-border-color: var(--cor-primaria);
-  --bs-btn-hover-bg: var(--cor-primaria-hover);
-  --bs-btn-hover-border-color: var(--cor-primaria-hover);
-  /* padding: 15px 15px; */
+  /* Identidade Applay (só o essencial) */
+  --applay-dark: #0B0E14;      /* header, fundos escuros */
+  --applay-cyan: #00E5C3;      /* destaque, logo */
+  --applay-blue: #2563EB;      /* botões principais */
+  --applay-text-light: #F8FAFC; /* texto sobre fundo escuro */
+  --applay-text-muted: #94A3B8; /* texto secundário sobre fundo escuro */
+  --applay-text-on-cyan: #0B0E14; /* texto escuro sobre ciano */
 }
 
-/* Botão secundário (Fechar) - cinza neutro */
-.btn-secondary {
-  --bs-btn-bg: #6c757d;
-  --bs-btn-border-color: #6c757d;
-  --bs-btn-hover-bg: #5a6268;
-  --bs-btn-hover-border-color: #5a6268;
-  --bs-btn-active-bg: #4e555b;
-  --bs-btn-active-border-color: #4e555b;
-  /* padding: 15px 15px; */
+/* ========================================================
+    CORES DE STATUS DO BOOTSTRAP (referência, não sobrescrever)
+    ========================================================
+    .btn-danger    → #dc3545  (vermelho — erro, remoção)
+    .btn-success   → #198754  (verde — sucesso, confirmação)
+    .btn-warning   → #ffc107  (amarelo — atenção, edição)
+    .btn-secondary → #6c757d  (cinza — ações neutras)
+    
+    Essas cores já vêm do Bootstrap e passam no WCAG AA.
+    Não sobrescrever no CSS customizado (risco de quebrar contraste).
+    ======================================================== */
+/* ========================================================= */
+
+/* ===== HEADER ===== */
+.applay-header {
+    background-color: var(--applay-dark);
+    border-bottom: 2px solid #1E293B;
 }
 
-/* Botão de sucesso (Salvar, Confirmar) - verde de sucesso */
-.btn-success {
-  --bs-btn-bg: #198754;
-  --bs-btn-border-color: #198754;
-  --bs-btn-hover-bg: #157347;
-  --bs-btn-hover-border-color: #157347;
-  --bs-btn-active-bg: #136c42;
-  --bs-btn-active-border-color: #136c42;
-  /* padding: 10px 10px; */
+.applay-logo {
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--applay-cyan);
+    letter-spacing: 2px;
 }
 
-/* Botão de erro (Excluir, Cancelar) - vermelho de erro */
-/* .btn-danger {
-  --bs-btn-bg: #dc3545;
-  --bs-btn-border-color: #dc3545;
-  --bs-btn-hover-bg: #bb2d3b;
-  --bs-btn-hover-border-color: #bb2d3b;
-  --bs-btn-active-bg: #a52834;
-  --bs-btn-active-border-color: #a52834;
-  padding: 10px 10px;
-} */
-
-/* Botão de aviso (Alerta, Atenção) - amarelo de aviso */
-.btn-warning {
-  --bs-btn-bg: #ffc107;
-  --bs-btn-border-color: #ffc107;
-  --bs-btn-hover-bg: #eaa900;
-  --bs-btn-hover-border-color: #eaa900;
-  --bs-btn-active-bg: #d39e00;
-  --bs-btn-active-border-color: #d39e00;
-  /* padding: 15px 20px; */
+.applay-tagline {
+    color: var(--applay-text-muted);
+    font-size: 1.3rem;
+}
+/* ===== BOTÕES ===== */
+.btn-outline-primary,
+.btn-outline-danger,
+.btn-outline-warning,
+.btn-outline-secondary {
+    border-width: 1px;
+    box-shadow: 0 1px 2px currentColor;
 }
 
-/* ======================================================== */
-
+.btn-outline-primary:hover,
 .btn-outline-danger:hover,
 .btn-outline-warning:hover,
-.btn-outline-primary:hover,
 .btn-outline-secondary:hover {
-  box-shadow: 0 0 6px 2px currentColor;
+    box-shadow: 0 1px 2px currentColor;
 }
 
-#candidatos .btn {
-  padding: 4px 8px;
-  font-size: 0.8rem;
+.btn-primary {
+    --bs-btn-bg: var(--applay-blue);
+    --bs-btn-border-color: var(--applay-blue);
+    --bs-btn-hover-bg: #1D4ED8;
+    --bs-btn-hover-border-color: #1D4ED8;
 }
-
-/* ======================================================== */
-/* CUSTOMIZAÇÃO/ESTILIZAÇÃO DO ?? */
-/* ======================================================== */
-
-/* ! [ABC] apagar css conflitante com bootstrap: classe *, .main, .main table */
-/*! [ABC] Remove o reset global (* { padding: 0; margin: 0 }) porque o Bootstrap já faz normalize. Manter o reset quebra o padding/margin padrão dos componentes Bootstrap (card, table, form-control). Remove o background cinza de teste e o padding duplicado (agora vem do .card .p-3 no HTML). Mantém só o que é customização real: negrito no thead. */
-.main table thead {
-  font-weight: bold;
+/* ===== TABELA ===== */
+#candidatos td:nth-child(2) {
+    white-space: normal;
+    word-wrap: break-word;
 }
-
-/* ======================================================== */
-/* CUSTOMIZAÇÃO/ESTILIZAÇÃO DO SWEETALERT2 */
-/* ======================================================== */
-
-/* Container do alerta */
+/* ===== SWEETALERT2 (customização com identidade Applay) ===== */
 .meu-swal-popup {
-  border-radius: 12px;        /* borda arredondada */
-  font-family: inherit;       /* usa a fonte do seu site */
+    border-radius: 12px;
+    font-family: inherit;
 }
 
-/* Título */
 .meu-swal-titulo {
-  font-size: 20px;
-  color: #1e3a8a;            /* azul da sua paleta */
+    font-size: 20px;
+    color: var(--applay-blue);  /* azul Applay — contraste 5.1:1 sobre branco */
 }
 
-/* Botão confirmar (vermelho de remoção) */
 .meu-swal-btn-confirmar {
-  background-color: #dc3545 !important;
-  border-radius: 6px !important;
-  padding: 10px 20px !important;
+    background-color: #dc3545 !important;  /* vermelho Bootstrap — contraste 4.5:1 */
+    border-color: #dc3545 !important;
+    border-radius: 6px !important;
+    padding: 10px 20px !important;
 }
 
-/* Botão cancelar (cinza) */
 .meu-swal-btn-cancelar {
-  background-color: #6c757d !important;
-  border-radius: 6px !important;
+    background-color: #6c757d !important;  /* cinza Bootstrap — contraste 4.5:1 */
+    border-color: #6c757d !important;
+    border-radius: 6px !important;
+    padding: 10px 20px !important;
 }
 
-/* Ícone */
 .meu-swal-icone {
-  border-color: #dc3545 !important;  /* cor da borda do ícone */
+    border-color: var(--applay-blue) !important;  /* borda do ícone no azul Applay */
 }
-/* ======================================================== */
-/* ======================================================== */
-/* ======================================================== */
-/* ======================================================== */
-/* ======================================================== */
 
-/* ======================================================== */
+/* Ícone de warning do SweetAlert — círculo na cor do texto */
+.swal2-icon.swal2-warning {
+    border-color: var(--applay-blue) !important;
+    color: var(--applay-blue) !important;
+}
+
+.swal2-title,
+.swal2-html-container,
+.swal2-content {
+    color: var(--applay-blue) !important;
+}
+
+/* ===== RESPONSIVIDADE DE TELA ===== */
+/* Responsividade da Tabela/Lista no tablet*/
+@media (max-width: 992px) {
+    #candidatos {
+        font-size: 0.85rem;
+    }
+    #candidatos td, #candidatos th {
+        padding: 0.4rem;
+    }
+}
